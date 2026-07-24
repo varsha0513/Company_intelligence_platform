@@ -12,6 +12,9 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CompanyProvider } from "../context/CompanyContext";
+import { ProfileProvider } from "../context/ProfileContext";
+import { AIMentorProvider } from "../context/AIMentorContext";
+import { AiMentorButton } from "../components/mentor/AiMentorButton";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -114,10 +117,15 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <CompanyProvider>
-          <Outlet />
-          <Toaster />
-        </CompanyProvider>
+        <ProfileProvider>
+          <CompanyProvider>
+            <AIMentorProvider>
+              <Outlet />
+              <Toaster />
+              <AiMentorButton />
+            </AIMentorProvider>
+          </CompanyProvider>
+        </ProfileProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

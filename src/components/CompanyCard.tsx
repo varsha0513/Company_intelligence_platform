@@ -1,9 +1,11 @@
 import { memo, useCallback } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { motion } from "framer-motion";
 import { ArrowRight, MapPin, TrendingDown, TrendingUp, Users } from "lucide-react";
 import { CompanyLogo } from "./CompanyLogo";
 import { isNullish, type CompanySummary } from "@/lib/companyData";
 import { useCompany } from "@/context/CompanyContext";
+import { useTilt } from "@/hooks/useTilt";
 
 interface Props {
   company: CompanySummary & { company_id: number };
@@ -38,13 +40,21 @@ function CompanyCardImpl({ company }: Props) {
   const typeClass =
     TYPE_STYLES[company.company_type] ?? "bg-secondary text-secondary-foreground border-border";
 
+  const tilt = useTilt(5, 1.02);
+
   return (
-    <button
+    <motion.button
       type="button"
       onClick={handleClick}
-      className="group relative flex h-full flex-col rounded-xl border border-border bg-card p-4 text-left transition-all hover:border-[#F5A623]/40 hover:shadow-md hover:shadow-[#F5A623]/5"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ borderColor: "rgba(245,166,35,0.4)", boxShadow: "0 8px 30px rgba(245,166,35,0.08)" }}
+      className="group relative flex h-full flex-col rounded-xl border border-border bg-card p-4 text-left"
+      style={tilt.style}
+      {...tilt.handlers}
     >
-      <div className="flex items-start justify-between">
+      <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className="flex items-start justify-between relative z-10">
         <CompanyLogo
           name={company.name}
           fallbackUrl={company.logo_url}
@@ -64,7 +74,7 @@ function CompanyCardImpl({ company }: Props) {
         </span>
       </div>
 
-      <div className="mt-3">
+      <div className="mt-3 relative z-10">
         <h3 className="font-heading text-base font-semibold text-foreground leading-tight">
           {company.name}
         </h3>
@@ -73,7 +83,7 @@ function CompanyCardImpl({ company }: Props) {
         )}
       </div>
 
-      <dl className="mt-3 space-y-1.5 text-xs text-muted-foreground flex-1">
+      <dl className="mt-3 space-y-1.5 text-xs text-muted-foreground flex-1 relative z-10">
         <div className="flex items-center gap-1.5">
           <MapPin className="h-3.5 w-3.5 shrink-0" />
           {isNullish(company.headquarters_address) ? (
@@ -104,8 +114,15 @@ function CompanyCardImpl({ company }: Props) {
         </div>
       </dl>
 
-      <ArrowRight className="absolute bottom-4 right-4 h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-[#F5A623]" />
-    </button>
+      <motion.div
+        initial={false}
+        animate={{ x: 0 }}
+        whileHover={{ x: 3 }}
+        className="absolute bottom-4 right-4 z-10"
+      >
+        <ArrowRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-[#F5A623]" />
+      </motion.div>
+    </motion.button>
   );
 }
 

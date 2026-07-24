@@ -9,12 +9,35 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as DevRouteImport } from './routes/dev'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CompanyIndexRouteImport } from './routes/company.index'
 import { Route as CompanySkillsRouteImport } from './routes/company.skills'
+import { Route as CompanyRolesRouteImport } from './routes/company.roles'
+import { Route as CompanyResumeRouteImport } from './routes/company.resume'
+import { Route as CompanyInterviewRouteImport } from './routes/company.interview'
 import { Route as CompanyIntelligenceRouteImport } from './routes/company.intelligence'
+import { Route as CompanyFailureAnalysisRouteImport } from './routes/company.failure-analysis'
+import { Route as CompanyDecisionMatrixRouteImport } from './routes/company.decision-matrix'
 
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevRoute = DevRouteImport.update({
+  id: '/dev',
+  path: '/dev',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CompanyRoute = CompanyRouteImport.update({
   id: '/company',
   path: '/company',
@@ -35,22 +58,63 @@ const CompanySkillsRoute = CompanySkillsRouteImport.update({
   path: '/skills',
   getParentRoute: () => CompanyRoute,
 } as any)
+const CompanyRolesRoute = CompanyRolesRouteImport.update({
+  id: '/roles',
+  path: '/roles',
+  getParentRoute: () => CompanyRoute,
+} as any)
+const CompanyResumeRoute = CompanyResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
+  getParentRoute: () => CompanyRoute,
+} as any)
+const CompanyInterviewRoute = CompanyInterviewRouteImport.update({
+  id: '/interview',
+  path: '/interview',
+  getParentRoute: () => CompanyRoute,
+} as any)
 const CompanyIntelligenceRoute = CompanyIntelligenceRouteImport.update({
   id: '/intelligence',
   path: '/intelligence',
+  getParentRoute: () => CompanyRoute,
+} as any)
+const CompanyFailureAnalysisRoute = CompanyFailureAnalysisRouteImport.update({
+  id: '/failure-analysis',
+  path: '/failure-analysis',
+  getParentRoute: () => CompanyRoute,
+} as any)
+const CompanyDecisionMatrixRoute = CompanyDecisionMatrixRouteImport.update({
+  id: '/decision-matrix',
+  path: '/decision-matrix',
   getParentRoute: () => CompanyRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/company': typeof CompanyRouteWithChildren
+  '/compare': typeof CompareRoute
+  '/dev': typeof DevRoute
+  '/profile': typeof ProfileRoute
+  '/company/decision-matrix': typeof CompanyDecisionMatrixRoute
+  '/company/failure-analysis': typeof CompanyFailureAnalysisRoute
   '/company/intelligence': typeof CompanyIntelligenceRoute
+  '/company/interview': typeof CompanyInterviewRoute
+  '/company/resume': typeof CompanyResumeRoute
+  '/company/roles': typeof CompanyRolesRoute
   '/company/skills': typeof CompanySkillsRoute
   '/company/': typeof CompanyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/compare': typeof CompareRoute
+  '/dev': typeof DevRoute
+  '/profile': typeof ProfileRoute
+  '/company/decision-matrix': typeof CompanyDecisionMatrixRoute
+  '/company/failure-analysis': typeof CompanyFailureAnalysisRoute
   '/company/intelligence': typeof CompanyIntelligenceRoute
+  '/company/interview': typeof CompanyInterviewRoute
+  '/company/resume': typeof CompanyResumeRoute
+  '/company/roles': typeof CompanyRolesRoute
   '/company/skills': typeof CompanySkillsRoute
   '/company': typeof CompanyIndexRoute
 }
@@ -58,7 +122,15 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/company': typeof CompanyRouteWithChildren
+  '/compare': typeof CompareRoute
+  '/dev': typeof DevRoute
+  '/profile': typeof ProfileRoute
+  '/company/decision-matrix': typeof CompanyDecisionMatrixRoute
+  '/company/failure-analysis': typeof CompanyFailureAnalysisRoute
   '/company/intelligence': typeof CompanyIntelligenceRoute
+  '/company/interview': typeof CompanyInterviewRoute
+  '/company/resume': typeof CompanyResumeRoute
+  '/company/roles': typeof CompanyRolesRoute
   '/company/skills': typeof CompanySkillsRoute
   '/company/': typeof CompanyIndexRoute
 }
@@ -67,16 +139,44 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/company'
+    | '/compare'
+    | '/dev'
+    | '/profile'
+    | '/company/decision-matrix'
+    | '/company/failure-analysis'
     | '/company/intelligence'
+    | '/company/interview'
+    | '/company/resume'
+    | '/company/roles'
     | '/company/skills'
     | '/company/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/company/intelligence' | '/company/skills' | '/company'
+  to:
+    | '/'
+    | '/compare'
+    | '/dev'
+    | '/profile'
+    | '/company/decision-matrix'
+    | '/company/failure-analysis'
+    | '/company/intelligence'
+    | '/company/interview'
+    | '/company/resume'
+    | '/company/roles'
+    | '/company/skills'
+    | '/company'
   id:
     | '__root__'
     | '/'
     | '/company'
+    | '/compare'
+    | '/dev'
+    | '/profile'
+    | '/company/decision-matrix'
+    | '/company/failure-analysis'
     | '/company/intelligence'
+    | '/company/interview'
+    | '/company/resume'
+    | '/company/roles'
     | '/company/skills'
     | '/company/'
   fileRoutesById: FileRoutesById
@@ -84,10 +184,34 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CompanyRoute: typeof CompanyRouteWithChildren
+  CompareRoute: typeof CompareRoute
+  DevRoute: typeof DevRoute
+  ProfileRoute: typeof ProfileRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dev': {
+      id: '/dev'
+      path: '/dev'
+      fullPath: '/dev'
+      preLoaderRoute: typeof DevRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/company': {
       id: '/company'
       path: '/company'
@@ -116,6 +240,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompanySkillsRouteImport
       parentRoute: typeof CompanyRoute
     }
+    '/company/roles': {
+      id: '/company/roles'
+      path: '/roles'
+      fullPath: '/company/roles'
+      preLoaderRoute: typeof CompanyRolesRouteImport
+      parentRoute: typeof CompanyRoute
+    }
+    '/company/resume': {
+      id: '/company/resume'
+      path: '/resume'
+      fullPath: '/company/resume'
+      preLoaderRoute: typeof CompanyResumeRouteImport
+      parentRoute: typeof CompanyRoute
+    }
+    '/company/interview': {
+      id: '/company/interview'
+      path: '/interview'
+      fullPath: '/company/interview'
+      preLoaderRoute: typeof CompanyInterviewRouteImport
+      parentRoute: typeof CompanyRoute
+    }
     '/company/intelligence': {
       id: '/company/intelligence'
       path: '/intelligence'
@@ -123,17 +268,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompanyIntelligenceRouteImport
       parentRoute: typeof CompanyRoute
     }
+    '/company/failure-analysis': {
+      id: '/company/failure-analysis'
+      path: '/failure-analysis'
+      fullPath: '/company/failure-analysis'
+      preLoaderRoute: typeof CompanyFailureAnalysisRouteImport
+      parentRoute: typeof CompanyRoute
+    }
+    '/company/decision-matrix': {
+      id: '/company/decision-matrix'
+      path: '/decision-matrix'
+      fullPath: '/company/decision-matrix'
+      preLoaderRoute: typeof CompanyDecisionMatrixRouteImport
+      parentRoute: typeof CompanyRoute
+    }
   }
 }
 
 interface CompanyRouteChildren {
+  CompanyDecisionMatrixRoute: typeof CompanyDecisionMatrixRoute
+  CompanyFailureAnalysisRoute: typeof CompanyFailureAnalysisRoute
   CompanyIntelligenceRoute: typeof CompanyIntelligenceRoute
+  CompanyInterviewRoute: typeof CompanyInterviewRoute
+  CompanyResumeRoute: typeof CompanyResumeRoute
+  CompanyRolesRoute: typeof CompanyRolesRoute
   CompanySkillsRoute: typeof CompanySkillsRoute
   CompanyIndexRoute: typeof CompanyIndexRoute
 }
 
 const CompanyRouteChildren: CompanyRouteChildren = {
+  CompanyDecisionMatrixRoute: CompanyDecisionMatrixRoute,
+  CompanyFailureAnalysisRoute: CompanyFailureAnalysisRoute,
   CompanyIntelligenceRoute: CompanyIntelligenceRoute,
+  CompanyInterviewRoute: CompanyInterviewRoute,
+  CompanyResumeRoute: CompanyResumeRoute,
+  CompanyRolesRoute: CompanyRolesRoute,
   CompanySkillsRoute: CompanySkillsRoute,
   CompanyIndexRoute: CompanyIndexRoute,
 }
@@ -144,6 +313,9 @@ const CompanyRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CompanyRoute: CompanyRouteWithChildren,
+  CompareRoute: CompareRoute,
+  DevRoute: DevRoute,
+  ProfileRoute: ProfileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

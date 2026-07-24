@@ -109,4 +109,29 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
   }
+
+  /* Global hover effects for buttons */
+  button:not(.no-glow):hover,
+  a:not(.no-glow):hover {
+    transition: all 0.2s ease;
+  }
+
+  /* Animated glow pulse for primary buttons */
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(245,166,35,0.3); }
+    50% { box-shadow: 0 0 16px rgba(245,166,35,0.5); }
+  }
+
+  .btn-glow {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  /* Skill chip hover lift */
+  .chip-hover {
+    transition: all 0.2s ease;
+  }
+  .chip-hover:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(245,166,35,0.15);
+  }
 }
